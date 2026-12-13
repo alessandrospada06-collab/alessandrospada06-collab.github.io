@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok login - Now You Know Uploader</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6}</style>
+<style>#code{font-family:monospace;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px}
+button{font-size:16px;padding:8px 16px;margin-top:10px}</style>
+</head><body>
+<h1>TikTok login</h1>
+<div id="ok" hidden>
+<p>Copy this code and paste it into the program that is waiting for it:</p>
+<div id="code"></div>
+<button id="copy">Copy</button> <span id="done"></span>
+<p>The code works only once and only for a few minutes.</p>
+</div>
+<p id="err" hidden></p>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("code")) {
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = q.get("code");
+  document.getElementById("copy").onclick = () =>
+    navigator.clipboard.writeText(q.get("code")).then(() => document.getElementById("done").textContent = "Copied");
+} else {
+  const e = document.getElementById("err");
+  e.hidden = false;
+  e.textContent = q.get("error") ? "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "")
+                                 : "No code here. Start the login again from the program.";
+}
+</script>
+</body></html>
